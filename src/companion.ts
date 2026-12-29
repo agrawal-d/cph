@@ -77,8 +77,8 @@ export const submitKattisProblem = (problem: Problem) => {
         ({ command: 'submit-finished' });
     });
     pyshell.stderr.on('data', function (data) {
-        globalThis.logger.log(data.tostring());
-        vscode.window.showErrorMessage(data);
+        globalThis.logger.log(data.toString());
+        vscode.window.showErrorMessage(data.toString());
     });
 };
 
