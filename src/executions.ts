@@ -103,7 +103,7 @@ export const runTestCase = (
             const binFileName = path.parse(binPath).name.slice(0, -1);
             args.push(binFileName);
 
-            process = spawn('java', args);
+            process = spawn('java', args, spawnOpts);
             break;
         }
         case 'kotlin': {
