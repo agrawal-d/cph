@@ -168,6 +168,8 @@ export const runTestCase = (
             resolve(result);
         });
 
+        process.stdout.setEncoding('utf8');
+        process.stderr.setEncoding('utf8');
         process.stdout.on('data', (data) => {
             result.stdout += data;
         });
