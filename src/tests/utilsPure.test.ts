@@ -3,6 +3,7 @@ import {
     serializeForInlineScript,
     words_in_text,
     toPascalCase,
+    stripProblemIndex,
 } from '../utilsPure';
 
 describe('problem name parser', () => {
@@ -129,5 +130,16 @@ describe('serializeForInlineScript', () => {
 
         expect(serialized).not.toMatch(/[<>&\u2028\u2029]/u);
         expect(JSON.parse(serialized)).toEqual({ value });
+    });
+});
+
+describe('stripProblemIndex', () => {
+    test('keeps a dash that belongs to the title', () => {
+        const name = 'B1. Wonderful Coloring - 1';
+        expect(stripProblemIndex(name)).toEqual(name);
+    });
+    test('removes only the leading index', () => {
+        expect(stripProblemIndex('A - Two - Sum')).toEqual('Two - Sum');
+        expect(stripProblemIndex('Problem A - Sum')).toEqual('Sum');
     });
 });
