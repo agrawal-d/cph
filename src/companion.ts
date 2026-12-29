@@ -21,7 +21,7 @@ import {
 import { getProblemName } from './submit';
 import { spawn } from 'child_process';
 import { getJudgeViewProvider } from './extension';
-import { words_in_text, toPascalCase } from './utilsPure';
+import { words_in_text, toPascalCase, stripProblemIndex } from './utilsPure';
 import telmetry from './telmetry';
 import os from 'os';
 import localize from './i18n';
@@ -183,10 +183,7 @@ export const setupCompanionServer = () => {
 
 export const getProblemFileName = (problem: Problem, ext: string) => {
     if (!includeProblemIndex()) {
-        const sections = problem.name.split(' - ');
-        if (sections.length > 1) {
-            problem.name = sections.splice(1).join();
-        }
+        problem.name = stripProblemIndex(problem.name);
     }
     if (isCodeforcesUrl(new URL(problem.url)) && useShortCodeForcesName()) {
         return `${getProblemName(problem.url)}.${ext}`;

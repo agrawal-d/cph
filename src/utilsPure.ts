@@ -6,6 +6,10 @@ export const words_in_text = function (text: string, wordRegex: string) {
     return text.match(regex);
 };
 
+/** Removes a leading index such as "A - ", keeping any " - " inside the title. */
+export const stripProblemIndex = (name: string): string =>
+    name.replace(/^(Problem )?[A-Za-z0-9]{1,3} - /, '');
+
 /**
  * Converts a string with underscores to PascalCase.
  * Example: "two_sum" -> "TwoSum", "hello_world_123" -> "HelloWorld123"
