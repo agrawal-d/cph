@@ -120,8 +120,8 @@ export const runTestCase = (
 
             if (language.compiler.includes('dotnet')) {
                 const projName = '.cphcsrun';
-                const isLinux = platform() == 'linux';
-                if (isLinux) {
+                const isWindows = platform() === 'win32';
+                if (!isWindows) {
                     binFileName = projName;
                 } else {
                     binFileName = projName + '.exe';
@@ -208,10 +208,10 @@ export const deleteBinary = (language: Language, binPath: string) => {
     }
     globalThis.logger.log('Deleting binary', binPath);
     try {
-        const isLinux = platform() == 'linux';
+        const isWindows = platform() === 'win32';
         const isFile = path.extname(binPath);
 
-        if (isLinux) {
+        if (!isWindows) {
             if (isFile) {
                 spawn('rm', [binPath]);
             } else {
