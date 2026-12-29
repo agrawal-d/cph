@@ -3,6 +3,7 @@ import { Language } from './types';
 import { spawn, SpawnOptionsWithoutStdio } from 'child_process';
 import { platform } from 'os';
 import path from 'path';
+import { copyFileSync } from 'fs';
 import {
     getCOutputArgPref,
     getCppOutputArgPref,
@@ -274,19 +275,7 @@ const createDotnetProject = async (
                 destPath,
             );
             try {
-                const isLinux = platform() == 'linux';
-
-                if (isLinux) {
-                    spawn('cp', ['-f', srcPath, destPath]);
-                } else {
-                    const wrpSrcPath = '"' + srcPath + '"';
-                    const wrpDestPath = '"' + destPath + '"';
-                    spawn(
-                        'cmd.exe',
-                        ['/c', 'copy', '/y', wrpSrcPath, wrpDestPath],
-                        { windowsVerbatimArguments: true },
-                    );
-                }
+                copyFileSync(srcPath, destPath);
                 resolve(true);
             } catch (err) {
                 globalThis.logger.error('Error while copying source code', err);
